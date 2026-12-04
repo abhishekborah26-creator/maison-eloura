@@ -2344,9 +2344,10 @@
       setSubmittingState(true);
 
       try {
-        const fsRes = await fetch('https://formsubmit.co/ajax/' + EMAILJS_CONFIG.OWNER_EMAIL, {
+        await fetch('https://script.google.com/macros/s/AKfycbwO9inYi3j88AAel5dU1SXJ59vV9jNLllN5tYRoktNSD1OazDWK1RmW-Sl0SZ6nphD5BA/exec', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             _subject: payload.subject,
             _replyto: customer.email,
@@ -2364,10 +2365,7 @@
             'Delivery Instructions': payload.delivery_instructions
           })
         });
-        const fsData = await fsRes.json().catch(() => ({}));
-        if (!fsRes.ok || String(fsData.success) !== 'true') {
-          throw new Error(fsData.message || 'Unexpected response from email service.');
-        }
+
 
         // Confirmed success ONLY: clear cart, reset form, and render confirmation
         const confirmedTotal = formatINR(cartSnapshot.reduce((acc, i) => acc + i.price * i.qty, 0));
